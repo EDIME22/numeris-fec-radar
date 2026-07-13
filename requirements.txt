@@ -1,0 +1,7 @@
+# Coeur du pipeline (étapes 00 à 02)
+polars>=1.0
+pyarrow>=14.0
+
+# Pour exécuter les notebooks
+jupyterlab>=4.0
+ipykernel>=6.0

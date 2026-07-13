@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Numeris — Radar d'opportunités FEC 2024</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<style>
+  :root{
+    --navy-950:#0B1330;
+    --navy-900:#101A3B;
+    --navy-800:#16224A;
+    --navy-700:#202F63;
+    --paper:#F4F5F9;
+    --card:#FFFFFF;
+    --violet:#6D4FE0;
+    --violet-soft:#EEEAFC;
+    --terracotta:#D96B3F;
+    --terracotta-soft:#FBEBE1;
+    --ink:#12172B;
+    --slate:#5B6178;
+    --slate-light:#8A8FA3;
+    --line:#E4E5EE;
+    --success:#1E9668;
+    --success-soft:#E4F5EE;
+    --danger:#D8483F;
+    --danger-soft:#FBE7E5;
+    --warning:#DE9A34;
+    --warning-soft:#FCF1E0;
+    --radius:14px;
+    --shadow: 0 1px 2px rgba(16,26,59,0.04), 0 8px 24px -12px rgba(16,26,59,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+
+  a{color:inherit;}
+
+  /* ---------- Header ---------- */
+  header.hero{
+    background:
+      radial-gradient(1100px 420px at 82% -120%, rgba(109,79,224,0.35), transparent 60%),
+      linear-gradient(180deg, var(--navy-950), var(--navy-900));
+    color:#fff;
+    padding:40px 48px 34px;
+    position:relative;
+    overflow:hidden;
+  }
+  .ledger-strip{
+    position:absolute; inset:0; pointer-events:none; opacity:0.5;
+    background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 34px);
+  }
+  .hero-inner{position:relative; max-width:1320px; margin:0 auto;}
+  .brand-row{display:flex; align-items:center; gap:12px; margin-bottom:26px;}
+  .logo-mark{width:26px;height:26px; position:relative; flex-shrink:0;}
+  .logo-mark span{position:absolute; background:#fff; border-radius:3px;}
+  .logo-mark span.a{width:14px;height:14px; top:0; left:0;}
+  .logo-mark span.b{width:9px;height:9px; bottom:0; right:0; background:var(--terracotta);}
+  .brand-label{
+    font-size:12.5px; letter-spacing:0.14em; font-weight:600; text-transform:uppercase;
+    color:#C9BEF5;
+  }
+  .hero-grid{display:flex; justify-content:space-between; align-items:flex-end; gap:32px; flex-wrap:wrap;}
+  h1.hero-title{
+    font-size:34px; line-height:1.15; margin:0 0 10px; font-weight:700; letter-spacing:-0.01em;
+    max-width:640px;
+  }
+  .hero-title em{font-style:normal; color:#B9A6FF;}
+  .hero-sub{color:#AEB4D4; font-size:14.5px; max-width:560px; line-height:1.55; margin:0;}
+  .hero-meta{display:flex; gap:28px; flex-wrap:wrap;}
+  .hero-meta .m-item{min-width:120px;}
+  .hero-meta .m-label{font-size:10.5px; text-transform:uppercase; letter-spacing:0.09em; color:#8B92BE; margin-bottom:5px;}
+  .hero-meta .m-value{font-size:19px; font-weight:600; font-family:'IBM Plex Mono',monospace;}
+
+  /* ---------- Layout ---------- */
+  main{max-width:1320px; margin:-30px auto 0; padding:0 48px 80px; position:relative;}
+  section{margin-top:56px;}
+  .section-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:20px; flex-wrap:wrap;}
+  .section-eyebrow{
+    display:flex; align-items:center; gap:8px;
+    font-size:11px; letter-spacing:0.12em; text-transform:uppercase; font-weight:600; color:var(--violet);
+  }
+  .section-eyebrow .dot{width:6px;height:6px;border-radius:2px;background:var(--terracotta);}
+  h2.section-title{font-size:22px; margin:4px 0 0; font-weight:700; letter-spacing:-0.01em;}
+  .section-note{font-size:13px; color:var(--slate); max-width:420px; text-align:right;}
+
+  /* ---------- KPI cards ---------- */
+  .kpi-row{
+    display:grid; grid-template-columns:repeat(5,1fr); gap:14px;
+  }
+  .kpi-card{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:20px 20px 18px; border:1px solid var(--line);
+  }
+  .kpi-card .k-label{font-size:11.5px; color:var(--slate); text-transform:uppercase; letter-spacing:0.06em; font-weight:600; margin-bottom:10px;}
+  .kpi-card .k-value{font-size:25px; font-weight:600; font-family:'IBM Plex Mono',monospace; letter-spacing:-0.02em;}
+  .kpi-card .k-sub{font-size:12px; color:var(--slate-light); margin-top:6px;}
+  .kpi-card.accent-violet{border-top:3px solid var(--violet);}
+  .kpi-card.accent-danger{border-top:3px solid var(--danger);}
+  .kpi-card.accent-success{border-top:3px solid var(--success);}
+  .kpi-card.accent-warning{border-top:3px solid var(--warning);}
+  .kpi-card.accent-navy{border-top:3px solid var(--navy-700);}
+
+  /* ---------- Cards / panels ---------- */
+  .panel{
+    background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid var(--line);
+    padding:22px 24px 20px;
+  }
+  .panel h3{font-size:14.5px; margin:0 0 2px; font-weight:600;}
+  .panel .panel-sub{font-size:12px; color:var(--slate); margin:0 0 14px;}
+
+  .grid-global{display:grid; grid-template-columns: 1.55fr 1fr; gap:16px;}
+  .grid-secondary{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px;}
+  .chart-box{position:relative; height:270px;}
+  .chart-box.small{height:210px;}
+
+  .legend-toggle{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;}
+  .legend-chip{
+    display:flex; align-items:center; gap:6px; font-size:11.5px; padding:5px 10px; border-radius:20px;
+    border:1px solid var(--line); cursor:pointer; user-select:none; background:#fff; color:var(--slate);
+    transition:all .15s ease;
+  }
+  .legend-chip .sw{width:9px;height:9px;border-radius:2px;}
+  .legend-chip.active{background:var(--navy-900); color:#fff; border-color:var(--navy-900);}
+  .legend-chip.active .sw{outline:1px solid rgba(255,255,255,0.6);}
+
+  /* ---------- Opportunities section ---------- */
+  .toolbar{
+    display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:16px;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; box-shadow:var(--shadow);
+  }
+  .search-wrap{position:relative; flex:1; min-width:220px;}
+  .search-wrap input{
+    width:100%; padding:9px 12px 9px 34px; border-radius:9px; border:1px solid var(--line);
+    font-size:13.5px; font-family:'Inter',sans-serif; background:var(--paper); color:var(--ink);
+  }
+  .search-wrap input:focus{outline:2px solid var(--violet); outline-offset:1px;}
+  .search-wrap svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); opacity:0.45;}
+  .filter-group{display:flex; gap:6px; flex-wrap:wrap;}
+  .pill{
+    padding:7px 13px; border-radius:20px; font-size:12.5px; font-weight:600; cursor:pointer;
+    border:1px solid var(--line); background:#fff; color:var(--slate); transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .pill:hover{border-color:var(--slate-light);}
+  .pill.active{background:var(--navy-900); border-color:var(--navy-900); color:#fff;}
+  .pill.p-haute.active{background:var(--danger); border-color:var(--danger);}
+  .pill.p-moyenne.active{background:var(--warning); border-color:var(--warning);}
+  .pill.p-basse.active{background:var(--slate); border-color:var(--slate);}
+  select.mission-select{
+    padding:8px 30px 8px 12px; border-radius:20px; border:1px solid var(--line); background:#fff;
+    font-size:12.5px; font-weight:600; color:var(--slate); font-family:'Inter',sans-serif; cursor:pointer;
+  }
+  .result-count{font-size:12px; color:var(--slate-light); margin-left:auto; white-space:nowrap;}
+
+  table.opp-table{width:100%; border-collapse:collapse; font-size:13.5px;}
+  .table-scroll{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); border:1px solid var(--line); overflow:hidden;}
+  table.opp-table thead th{
+    text-align:left; font-size:10.5px; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-light);
+    font-weight:600; padding:12px 14px; border-bottom:1px solid var(--line); background:#FBFBFD;
+    cursor:pointer; white-space:nowrap; position:sticky; top:0;
+  }
+  table.opp-table thead th:hover{color:var(--violet);}
+  table.opp-table thead th .arrow{font-size:9px; opacity:0.5; margin-left:3px;}
+  table.opp-table tbody tr{border-bottom:1px solid var(--line); cursor:pointer; transition:background .1s ease;}
+  table.opp-table tbody tr:hover{background:#FAFAFD;}
+  table.opp-table tbody tr:last-child{border-bottom:none;}
+  table.opp-table td{padding:12px 14px; vertical-align:middle;}
+  td.num{font-family:'IBM Plex Mono',monospace; font-size:12.8px; text-align:right;}
+  td.name-cell .cname{font-weight:600;}
+  td.name-cell .cmeta{font-size:11.5px; color:var(--slate-light); margin-top:2px;}
+  .neg{color:var(--danger);}
+  .pos{color:var(--success);}
+
+  .badge-prio{
+    display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:20px; font-size:11px; font-weight:700;
+    letter-spacing:0.02em;
+  }
+  .badge-prio.Haute{background:var(--danger-soft); color:var(--danger);}
+  .badge-prio.Moyenne{background:var(--warning-soft); color:#9C6A1B;}
+  .badge-prio.Basse{background:#EEF0F5; color:var(--slate);}
+  .badge-prio .dot{width:6px;height:6px;border-radius:50%; background:currentColor;}
+
+  .mission-chip{
+    display:inline-block; font-size:10.8px; font-weight:600; padding:3px 8px; border-radius:6px;
+    background:var(--violet-soft); color:var(--violet); margin:1px 3px 1px 0;
+  }
+  .mission-chip.m-financement{background:var(--danger-soft); color:var(--danger);}
+  .mission-chip.m-capital{background:var(--danger-soft); color:var(--danger);}
+  .mission-chip.m-bfr{background:var(--warning-soft); color:#9C6A1B;}
+  .mission-chip.m-recouvrement{background:var(--warning-soft); color:#9C6A1B;}
+  .mission-chip.m-remuneration{background:var(--violet-soft); color:var(--violet);}
+  .mission-chip.m-structuration{background:var(--success-soft); color:var(--success);}
+  .mission-chip.m-audit{background:#EEF0F5; color:var(--slate);}
+
+  .detail-row td{padding:0; border-bottom:1px solid var(--line);}
+  .detail-inner{padding:6px 24px 20px 14px; background:#FBFBFE;}
+  .reason-item{
+    display:flex; gap:10px; padding:10px 0; border-top:1px dashed var(--line);
+  }
+  .reason-item:first-child{border-top:none;}
+  .reason-item .r-icon{
+    width:22px;height:22px;border-radius:6px;background:#fff;border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0; margin-top:1px;
+  }
+  .reason-item .r-text .r-label{font-weight:700; font-size:12.5px; margin-bottom:2px;}
+  .reason-item .r-text .r-desc{font-size:12.5px; color:var(--slate); line-height:1.5;}
+
+  .empty-state{padding:60px 20px; text-align:center; color:var(--slate-light); font-size:13.5px;}
+
+  /* ---------- Footer / methodology ---------- */
+  .method-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .method-card h4{font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em; color:var(--violet); margin:0 0 8px; font-weight:700;}
+  .method-card p{font-size:12.8px; color:var(--slate); line-height:1.6; margin:0;}
+  .method-card ul{margin:6px 0 0; padding-left:16px; font-size:12.5px; color:var(--slate); line-height:1.65;}
+
+  footer{
+    max-width:1320px; margin:60px auto 0; padding:24px 48px 40px; color:var(--slate-light); font-size:11.5px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
+  }
+
+  ::selection{background:var(--violet); color:#fff;}
+
+  @media (max-width: 980px){
+    .kpi-row{grid-template-columns:repeat(2,1fr);}
+    .grid-global{grid-template-columns:1fr;}
+    .grid-secondary{grid-template-columns:1fr;}
+    .method-grid{grid-template-columns:1fr;}
+    main{padding:0 20px 60px;}
+    header.hero{padding:28px 20px 26px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="ledger-strip"></div>
+  <div class="hero-inner">
+    <div class="brand-row">
+      <div class="logo-mark"><span class="a"></span><span class="b"></span></div>
+      <span class="brand-label">Numeris Groupe · Data &amp; IA</span>
+    </div>
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title display">Radar d'opportunités <em>FEC&nbsp;2024</em></h1>
+        <p class="hero-sub">Lecture automatisée des écritures comptables du portefeuille — indicateurs de pilotage et détection de missions de conseil, prêts pour la relance des associés.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="m-item">
+          <div class="m-label">Écritures analysées</div>
+          <div class="m-value" id="m-ecritures">—</div>
+        </div>
+        <div class="m-item">
+          <div class="m-label">Entreprises FEC</div>
+          <div class="m-value" id="m-clients">—</div>
+        </div>
+        <div class="m-item">
+          <div class="m-label">Exercice</div>
+          <div class="m-value" id="m-periode" style="font-size:15px;">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section id="kpis">
+    <div class="kpi-row">
+      <div class="kpi-card accent-navy">
+        <div class="k-label">CA cumulé portefeuille</div>
+        <div class="k-value" id="kpi-ca">—</div>
+        <div class="k-sub">Classe 70, base annuelle 2024</div>
+      </div>
+      <div class="kpi-card accent-violet">
+        <div class="k-label">Trésorerie nette cumulée</div>
+        <div class="k-value" id="kpi-tres">—</div>
+        <div class="k-sub" id="kpi-tres-sub">—</div>
+      </div>
+      <div class="kpi-card accent-danger">
+        <div class="k-label">Opportunités détectées</div>
+        <div class="k-value" id="kpi-opp">—</div>
+        <div class="k-sub">sur <span id="kpi-opp-total">—</span> entreprises analysées</div>
+      </div>
+      <div class="kpi-card accent-danger">
+        <div class="k-label">Priorité haute</div>
+        <div class="k-value" id="kpi-haute">—</div>
+        <div class="k-sub">à contacter en premier</div>
+      </div>
+      <div class="kpi-card accent-success">
+        <div class="k-label">DSO médian portefeuille</div>
+        <div class="k-value" id="kpi-dso">—</div>
+        <div class="k-sub">entreprises avec CA &gt; 10 k€</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="global">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow"><span class="dot"></span>Volet A — Vues globales</div>
+        <h2 class="section-title display">Lecture d'ensemble du portefeuille</h2>
+      </div>
+      <p class="section-note">Comprendre en un coup d'œil la dynamique d'activité, la structure du portefeuille et les zones de risque avant d'aller au détail client.</p>
+    </div>
+
+    <div class="grid-global">
+      <div class="panel">
+        <h3>Évolution mensuelle du chiffre d'affaires</h3>
+        <p class="panel-sub">Portefeuille global (classe 70) — activer un client pour comparer sa trajectoire</p>
+        <div class="chart-box"><canvas id="chart-ca"></canvas></div>
+        <div class="legend-toggle" id="top5-toggles"></div>
+      </div>
+      <div class="panel">
+        <h3>Répartition par forme juridique</h3>
+        <p class="panel-sub">Nombre d'entreprises par statut</p>
+        <div class="chart-box"><canvas id="chart-fj"></canvas></div>
+      </div>
+    </div>
+
+    <div class="grid-secondary">
+      <div class="panel">
+        <h3>Distribution du DSO</h3>
+        <p class="panel-sub">Délai de paiement clients (jours)</p>
+        <div class="chart-box small"><canvas id="chart-dso"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Distribution de la trésorerie</h3>
+        <p class="panel-sub">Position nette de trésorerie (€)</p>
+        <div class="chart-box small"><canvas id="chart-tre"></canvas></div>
+      </div>
+      <div class="panel">
+        <h3>Missions détectées</h3>
+        <p class="panel-sub">Nombre d'occurrences par type de signal</p>
+        <div class="chart-box small"><canvas id="chart-missions"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="opportunities">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow"><span class="dot"></span>Volet B — Opportunités actionnables</div>
+        <h2 class="section-title display">Qui appeler, pour quelle mission, et pourquoi</h2>
+      </div>
+      <p class="section-note">Chaque ligne = un client avec au moins un signal métier confirmé. Cliquez une ligne pour voir le détail des déclencheurs.</p>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-wrap">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="search-input" placeholder="Rechercher un client…">
+      </div>
+      <div class="filter-group" id="priority-filters">
+        <div class="pill active" data-prio="all">Toutes priorités</div>
+        <div class="pill p-haute" data-prio="Haute">Haute</div>
+        <div class="pill p-moyenne" data-prio="Moyenne">Moyenne</div>
+        <div class="pill p-basse" data-prio="Basse">Basse</div>
+      </div>
+      <select class="mission-select" id="mission-filter">
+        <option value="all">Toutes missions</option>
+      </select>
+      <div class="result-count" id="result-count">—</div>
+    </div>
+
+    <div class="table-scroll">
+      <table class="opp-table">
+        <thead>
+          <tr>
+            <th data-sort="priority">Priorité <span class="arrow"></span></th>
+            <th data-sort="name">Client <span class="arrow"></span></th>
+            <th data-sort="ca_annuel" style="text-align:right;">CA annuel <span class="arrow"></span></th>
+            <th data-sort="tresorerie" style="text-align:right;">Trésorerie <span class="arrow"></span></th>
+            <th data-sort="dso" style="text-align:right;">DSO <span class="arrow"></span></th>
+            <th>Missions identifiées</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <div class="empty-state" id="empty-state" style="display:none;">Aucun client ne correspond à ces filtres.</div>
+    </div>
+  </section>
+
+  <section id="methodology">
+    <div class="section-head">
+      <div>
+        <div class="section-eyebrow"><span class="dot"></span>Note méthodologique</div>
+        <h2 class="section-title display">Hypothèses &amp; limites</h2>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="method-grid">
+        <div class="method-card">
+          <h4>Construction des indicateurs</h4>
+          <p>CA = solde créditeur classe 70. Trésorerie = solde débiteur classe 51. Créances = solde débiteur classe 41. Dettes fournisseurs = solde créditeur classe 40. BFR = Créances − Dettes. DSO = (Créances / CA) × 365.</p>
+        </div>
+        <div class="method-card">
+          <h4>Règles de détection (seuils)</h4>
+          <ul>
+            <li>Recouvrement : DSO&gt;60j et créances&gt;15k€</li>
+            <li>Financement : trésorerie&lt;−5k€</li>
+            <li>BFR : BFR&gt;20% du CA et &gt;15k€</li>
+            <li>Capital : capitaux propres&lt;50% du capital social</li>
+            <li>Holding/SCI : CA&gt;300k€ et trésorerie&gt;150k€</li>
+            <li>Arbitrage rémunération : comptes courants associés&gt;50k€</li>
+          </ul>
+        </div>
+        <div class="method-card">
+          <h4>Limites connues</h4>
+          <p>CA utilisé comme proxy du CA TTC (TVA collectée classe 445 non isolée). Marge estimée uniquement à partir des achats classe 60 (hors services extérieurs et personnel). Analyse restreinte aux 309 sirets effectivement présents dans le FEC sur les 3 514 du référentiel.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <span>Numeris Groupe — Étude de cas Data · usage interne</span>
+  <span id="footer-generated">—</span>
+</footer>
+
+<script id="dashboard-data" type="application/json">__DATA_JSON__</script>
+<script>
+const DATA = JSON.parse(document.getElementById('dashboard-data').textContent);
+
+const fmtEUR = (v, compact=false) => {
+  if(compact){
+    const abs = Math.abs(v);
+    if(abs>=1e6) return (v/1e6).toFixed(1).replace('.',',')+' M€';
+    if(abs>=1e3) return (v/1e3).toFixed(0)+' k€';
+  }
+  return new Intl.NumberFormat('fr-FR',{maximumFractionDigits:0}).format(v)+' €';
+};
+const fmtNum = (v) => new Intl.NumberFormat('fr-FR').format(v);
+
+// ---------- Header / KPI ----------
+document.getElementById('m-ecritures').textContent = fmtNum(DATA.summary.nb_ecritures);
+document.getElementById('m-clients').textContent = DATA.summary.nb_clients_avec_fec + ' / ' + fmtNum(DATA.summary.nb_clients_referentiel);
+document.getElementById('m-periode').textContent = '2024';
+
+document.getElementById('kpi-ca').textContent = fmtEUR(DATA.summary.ca_total_portefeuille, true);
+document.getElementById('kpi-tres').textContent = fmtEUR(DATA.summary.tresorerie_totale_portefeuille, true);
+document.getElementById('kpi-tres-sub').textContent = DATA.summary.nb_clients_tresorerie_negative + ' entreprises en trésorerie négative';
+document.getElementById('kpi-opp').textContent = DATA.summary.nb_opportunites;
+document.getElementById('kpi-opp-total').textContent = DATA.summary.nb_clients_avec_fec;
+document.getElementById('kpi-haute').textContent = DATA.summary.nb_priorite_haute;
+document.getElementById('kpi-dso').textContent = DATA.summary.dso_median + ' j';
+document.getElementById('footer-generated').textContent = 'Portefeuille 2024 · ' + DATA.summary.nb_clients_avec_fec + ' entreprises · ' + fmtNum(DATA.summary.nb_ecritures) + ' écritures';
+
+// ---------- Chart defaults ----------
+Chart.defaults.font.family = "'Inter', sans-serif";
+Chart.defaults.font.size = 11.5;
+Chart.defaults.color = '#5B6178';
+const NAVY = '#16224A', VIOLET='#6D4FE0', TERRA='#D96B3F', DANGER='#D8483F', WARN='#DE9A34', SUCCESS='#1E9668', LINE='#E4E5EE';
+const PALETTE5 = ['#6D4FE0','#D96B3F','#1E9668','#DE9A34','#D8483F'];
+
+// ---------- CA chart ----------
+const months = DATA.serie_ca_globale.map(d=>d.mois);
+const caGlobal = DATA.serie_ca_globale.map(d=>d.ca);
+const top5Colors = PALETTE5;
+
+const caCtx = document.getElementById('chart-ca');
+const datasetsCA = [{
+  label:'Portefeuille global',
+  data:caGlobal,
+  borderColor:NAVY,
+  backgroundColor:'rgba(22,34,74,0.08)',
+  borderWidth:2.4,
+  fill:true,
+  tension:0.35,
+  pointRadius:0,
+  pointHoverRadius:4,
+  order:1,
+}];
+DATA.top5_series.forEach((s,i)=>{
+  datasetsCA.push({
+    label:s.name,
+    data:s.values,
+    borderColor:top5Colors[i%top5Colors.length],
+    backgroundColor:'transparent',
+    borderWidth:1.8,
+    borderDash:[4,3],
+    fill:false,
+    tension:0.35,
+    pointRadius:0,
+    pointHoverRadius:3,
+    hidden:true,
+    order:0,
+  });
+});
+
+const chartCA = new Chart(caCtx, {
+  type:'line',
+  data:{labels:months, datasets:datasetsCA},
+  options:{
+    responsive:true, maintainAspectRatio:false,
+    interaction:{mode:'index', intersect:false},
+    plugins:{
+      legend:{display:false},
+      tooltip:{
+        backgroundColor:'#12172B', padding:10, cornerRadius:8, titleFont:{weight:'600'},
+        callbacks:{label:(ctx)=> ctx.dataset.label+': '+fmtEUR(ctx.parsed.y)}
+      }
+    },
+    scales:{
+      x:{grid:{display:false}, ticks:{maxRotation:0}},
+      y:{grid:{color:LINE}, ticks:{callback:(v)=>fmtEUR(v,true)}}
+    }
+  }
+});
+
+const togglesWrap = document.getElementById('top5-toggles');
+DATA.top5_series.forEach((s,i)=>{
+  const chip = document.createElement('div');
+  chip.className='legend-chip';
+  chip.innerHTML = `<span class="sw" style="background:${top5Colors[i%top5Colors.length]}"></span>${s.name}`;
+  chip.addEventListener('click', ()=>{
+    chip.classList.toggle('active');
+    const ds = chartCA.data.datasets[i+1];
+    ds.hidden = !ds.hidden;
+    chartCA.update();
+  });
+  togglesWrap.appendChild(chip);
+});
+
+// ---------- Forme juridique donut ----------
+new Chart(document.getElementById('chart-fj'), {
+  type:'doughnut',
+  data:{
+    labels:DATA.repartition_fj.map(d=>d.label),
+    datasets:[{
+      data:DATA.repartition_fj.map(d=>d.value),
+      backgroundColor:['#16224A','#6D4FE0','#D96B3F','#1E9668','#DE9A34','#8A8FA3','#B9A6FF','#F0B199','#C7CBDA'],
+      borderWidth:2, borderColor:'#fff',
+    }]
+  },
+  options:{
+    responsive:true, maintainAspectRatio:false, cutout:'62%',
+    plugins:{
+      legend:{position:'right', labels:{boxWidth:9, boxHeight:9, padding:10, font:{size:11}}},
+      tooltip:{backgroundColor:'#12172B', padding:9, cornerRadius:8}
+    }
+  }
+});
+
+// ---------- Distribution bars (generic) ----------
+function barChart(canvasId, dist, color){
+  new Chart(document.getElementById(canvasId), {
+    type:'bar',
+    data:{
+      labels:dist.map(d=>d.label),
+      datasets:[{data:dist.map(d=>d.value), backgroundColor:color, borderRadius:5, maxBarThickness:34}]
+    },
+    options:{
+      responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#12172B', padding:9, cornerRadius:8}},
+      scales:{
+        x:{grid:{display:false}},
+        y:{grid:{color:LINE}, ticks:{precision:0}}
+      }
+    }
+  });
+}
+barChart('chart-dso', DATA.dist_dso, VIOLET);
+barChart('chart-tre', DATA.dist_tresorerie, TERRA);
+
+// ---------- Missions horizontal bar ----------
+new Chart(document.getElementById('chart-missions'), {
+  type:'bar',
+  data:{
+    labels:DATA.repartition_missions.map(d=>d.label),
+    datasets:[{data:DATA.repartition_missions.map(d=>d.value), backgroundColor:NAVY, borderRadius:5, maxBarThickness:16}]
+  },
+  options:{
+    indexAxis:'y',
+    responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{backgroundColor:'#12172B', padding:9, cornerRadius:8}},
+    scales:{
+      x:{grid:{color:LINE}, ticks:{precision:0}},
+      y:{grid:{display:false}, ticks:{font:{size:10.5}}}
+    }
+  }
+});
+
+// ---------- Opportunities table ----------
+const missionCodeMap = {};
+DATA.repartition_missions.forEach(m=>{});
+const missionSelect = document.getElementById('mission-filter');
+const uniqueMissions = {};
+DATA.opportunites.forEach(o=>o.missions.forEach(m=>uniqueMissions[m.code]=m.label));
+Object.entries(uniqueMissions).sort((a,b)=>a[1].localeCompare(b[1])).forEach(([code,label])=>{
+  const opt = document.createElement('option');
+  opt.value = code; opt.textContent = label;
+  missionSelect.appendChild(opt);
+});
+
+let state = {prio:'all', mission:'all', search:'', sortKey:'score', sortDir:'desc', expanded:new Set()};
+
+function applyFilters(){
+  let rows = DATA.opportunites.filter(o=>{
+    if(state.prio!=='all' && o.priority!==state.prio) return false;
+    if(state.mission!=='all' && !o.missions.some(m=>m.code===state.mission)) return false;
+    if(state.search && !o.name.toLowerCase().includes(state.search.toLowerCase())) return false;
+    return true;
+  });
+  const prioRank = {Haute:0, Moyenne:1, Basse:2};
+  rows.sort((a,b)=>{
+    let av=a[state.sortKey], bv=b[state.sortKey];
+    if(state.sortKey==='priority'){av=prioRank[a.priority]; bv=prioRank[b.priority];}
+    if(state.sortKey==='name'){ av = a.name; bv=b.name; return state.sortDir==='asc' ? String(av).localeCompare(String(bv)) : String(bv).localeCompare(String(av)); }
+    if(av<bv) return state.sortDir==='asc' ? -1:1;
+    if(av>bv) return state.sortDir==='asc' ? 1:-1;
+    return 0;
+  });
+  return rows;
+}
+
+function missionIcon(code){
+  const icons = {recouvrement:'⏱', financement:'⚠', bfr:'⇄', capital:'⛑', structuration:'▲', audit:'☰', remuneration:'€'};
+  return icons[code] || '•';
+}
+
+function renderTable(){
+  const rows = applyFilters();
+  const tbody = document.getElementById('table-body');
+  tbody.innerHTML = '';
+  document.getElementById('result-count').textContent = rows.length + ' client' + (rows.length>1?'s':'');
+  document.getElementById('empty-state').style.display = rows.length ? 'none':'block';
+
+  rows.forEach(o=>{
+    const tr = document.createElement('tr');
+    tr.dataset.siret = o.siret;
+    const treClass = o.tresorerie<0 ? 'neg':'pos';
+    tr.innerHTML = `
+      <td><span class="badge-prio ${o.priority}"><span class="dot"></span>${o.priority}</span></td>
+      <td class="name-cell"><div class="cname">${o.name}</div><div class="cmeta">${o.forme_juridique}</div></td>
+      <td class="num">${fmtEUR(o.ca_annuel)}</td>
+      <td class="num ${treClass}">${fmtEUR(o.tresorerie)}</td>
+      <td class="num">${o.dso.toFixed(0)} j</td>
+      <td>${o.missions.map(m=>`<span class="mission-chip m-${m.code}">${m.label}</span>`).join('')}</td>
+    `;
+    tr.addEventListener('click', ()=> toggleExpand(o.siret));
+    tbody.appendChild(tr);
+
+    if(state.expanded.has(o.siret)){
+      const dtr = document.createElement('tr');
+      dtr.className='detail-row';
+      dtr.innerHTML = `<td colspan="6"><div class="detail-inner">
+        ${o.missions.map(m=>`
+          <div class="reason-item">
+            <div class="r-icon">${missionIcon(m.code)}</div>
+            <div class="r-text"><div class="r-label">${m.label}</div><div class="r-desc">${m.reason}</div></div>
+          </div>
+        `).join('')}
+      </div></td>`;
+      tbody.appendChild(dtr);
+    }
+  });
+}
+
+function toggleExpand(siret){
+  if(state.expanded.has(siret)) state.expanded.delete(siret);
+  else state.expanded.add(siret);
+  renderTable();
+}
+
+document.getElementById('search-input').addEventListener('input', (e)=>{
+  state.search = e.target.value; renderTable();
+});
+document.querySelectorAll('#priority-filters .pill').forEach(p=>{
+  p.addEventListener('click', ()=>{
+    document.querySelectorAll('#priority-filters .pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+    state.prio = p.dataset.prio;
+    renderTable();
+  });
+});
+missionSelect.addEventListener('change', (e)=>{ state.mission = e.target.value; renderTable(); });
+
+document.querySelectorAll('th[data-sort]').forEach(th=>{
+  th.addEventListener('click', ()=>{
+    const key = th.dataset.sort;
+    if(state.sortKey===key){ state.sortDir = state.sortDir==='asc' ? 'desc':'asc'; }
+    else { state.sortKey = key; state.sortDir = 'desc'; }
+    document.querySelectorAll('th[data-sort] .arrow').forEach(a=>a.textContent='');
+    th.querySelector('.arrow').textContent = state.sortDir==='asc' ? '▲':'▼';
+    renderTable();
+  });
+});
+
+renderTable();
+</script>
+</body>
+</html>
